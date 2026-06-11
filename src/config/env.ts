@@ -12,6 +12,9 @@
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
 const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
+const turnstileManualToken = import.meta.env.DEV
+    ? import.meta.env.VITE_TURNSTILE_MANUAL_TOKEN || ''
+    : '';
 
 export const config = {
     api: {
@@ -20,6 +23,7 @@ export const config = {
     },
     turnstile: {
         siteKey: turnstileSiteKey,
+        manualToken: turnstileManualToken,
     },
     isProduction: import.meta.env.PROD,
     isDev: import.meta.env.DEV,

@@ -38,6 +38,47 @@ interface KseListEntry {
 
 const STORAGE_KEY = computed(() => `kse_list_${stakeholderSlug.value}`);
 
+const slugifyKseSegment = (value: string): string => String(value || '')
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '')
+  .slice(0, 48) || 'sistem-elektronik';
+
+function getPublicKseSlug(entry: KseListEntry): string {
+  const index = Math.max(1, kseEntries.value.findIndex(item => item.id === entry.id) + 1);
+  return `${stakeholderSlug.value || 'kse'}-kse-${slugifyKseSegment(entry.namaSistem)}-${index}`;
+}
+
+function persistApiEntryRouteContext(entry: KseListEntry, slug: string, source: string) {
+  if (!entry.seId) return;
+
+  sessionStorage.setItem(`kse_route_context_${slug}`, JSON.stringify({
+    slug,
+    seId: entry.seId,
+    stakeholder: stakeholderSlug.value,
+    source,
+  }));
+
+  localStorage.setItem(`kse_respondent_${slug}`, JSON.stringify({
+    namaPerusahaan: currentStakeholder.value?.nama_perusahaan || '',
+    jenisUsaha: currentStakeholder.value?.sub_sektor?.nama_sub_sektor || currentStakeholder.value?.sektor || '',
+    namaSistem: entry.namaSistem || '',
+    alamat: currentStakeholder.value?.alamat || '',
+    email: currentStakeholder.value?.email || '',
+    nomorTelepon: currentStakeholder.value?.telepon || '',
+    tanggalPengisian: new Date().toISOString().split('T')[0],
+    ip_se: '',
+    as_number_se: '',
+    pengelola_se: '',
+    fitur_se: '',
+    fromCsirt: source === 'csirt',
+    seId: entry.seId,
+    id_perusahaan: String(currentStakeholder.value?.id || ''),
+    id_sub_sektor: String(currentStakeholder.value?.sub_sektor?.id || ''),
+  }));
+}
+
 // ── State ────────────────────────────────────────────────────
 const kseEntries   = ref<KseListEntry[]>([]);
 const searchQuery  = ref('');
@@ -326,7 +367,9 @@ async function confirmAdd() {
 // ── View / Edit ───────────────────────────────────────────────
 function viewKse(entry: KseListEntry) {
   if (entry.fromApi && entry.seId) {
-    router.push({ path: '/kse-crud', query: { seId: entry.seId, stakeholder: stakeholderSlug.value, mode: 'view' } });
+    const slug = getPublicKseSlug(entry);
+    persistApiEntryRouteContext(entry, slug, 'kse');
+    router.push({ path: '/kse-crud', query: { slug, stakeholder: stakeholderSlug.value, source: 'kse', mode: 'view' } });
   } else {
     router.push({ path: '/kse-crud', query: { slug: entry.id, source: 'kse', stakeholder: stakeholderSlug.value, mode: 'view' } });
   }
@@ -334,7 +377,9 @@ function viewKse(entry: KseListEntry) {
 
 function editKse(entry: KseListEntry) {
   if (entry.fromApi && entry.seId) {
-    router.push({ path: '/kse-crud', query: { seId: entry.seId, source: 'kse', stakeholder: stakeholderSlug.value } });
+    const slug = getPublicKseSlug(entry);
+    persistApiEntryRouteContext(entry, slug, 'kse');
+    router.push({ path: '/kse-crud', query: { slug, source: 'kse', stakeholder: stakeholderSlug.value } });
   } else {
     router.push({ path: '/kse-crud', query: { slug: entry.id, source: 'kse', stakeholder: stakeholderSlug.value } });
   }

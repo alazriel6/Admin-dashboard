@@ -378,6 +378,48 @@ const getStakeholderSlug = (se: SeCsirt) => {
     return stakeholder?.slug || se.perusahaan?.slug || '';
 };
 
+const slugifyKseSegment = (value: string): string => String(value || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48) || 'sistem-elektronik';
+
+const persistSeRouteContext = (se: SeCsirt, slug: string) => {
+    const publicSlug = `${slug || 'kse'}-kse-${slugifyKseSegment(se.nama_se || '')}`;
+    const stakeholder = stakeholdersStore.stakeholders.find(s =>
+        String(s.id) === String(se.id_perusahaan || se.perusahaan?.id)
+    );
+
+    sessionStorage.setItem(`kse_route_context_${publicSlug}`, JSON.stringify({
+        slug: publicSlug,
+        seId: String(se.id || ''),
+        stakeholder: slug,
+        source: 'csirt',
+    }));
+
+    localStorage.setItem(`kse_respondent_${publicSlug}`, JSON.stringify({
+        namaPerusahaan: stakeholder?.nama_perusahaan || se.perusahaan?.nama_perusahaan || '',
+        jenisUsaha: stakeholder?.sub_sektor?.nama_sub_sektor || stakeholder?.sektor || '',
+        namaSistem: se.nama_se || '',
+        alamat: stakeholder?.alamat || '',
+        email: stakeholder?.email || '',
+        nomorTelepon: stakeholder?.telepon || '',
+        tanggalPengisian: new Date().toISOString().split('T')[0],
+        ip_se: se.ip_se || '',
+        as_number_se: se.as_number_se || '',
+        pengelola_se: se.pengelola_se || '',
+        fitur_se: se.fitur_se || '',
+        fromCsirt: true,
+        seId: se.id,
+        id_csirt: se.id_csirt || '',
+        id_perusahaan: String(se.id_perusahaan || se.perusahaan?.id || stakeholder?.id || ''),
+        id_sub_sektor: String(stakeholder?.sub_sektor?.id || ''),
+    }));
+
+    return publicSlug;
+};
+
 const viewDetail = (se: SeCsirt) => {
     // Redirect to the stakeholder's KSE list view
     // Attempt to find the stakeholder from the store to get the correct slug
@@ -391,12 +433,14 @@ const viewDetail = (se: SeCsirt) => {
 };
 
 const editSe = (se: SeCsirt) => {
+    const stakeholderSlug = getStakeholderSlug(se);
+    const publicSlug = persistSeRouteContext(se, stakeholderSlug);
     router.push({
         path: '/kse-crud',
         query: {
-            seId: String(se.id),
+            slug: publicSlug,
             source: 'csirt',
-            stakeholder: getStakeholderSlug(se),
+            stakeholder: stakeholderSlug,
             from: 'admin',
         }
     });

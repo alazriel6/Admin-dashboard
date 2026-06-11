@@ -898,8 +898,7 @@ const openFullDetail = () => {
     path: '/ikas',
     query: {
       slug: selectedRecord.value.slug,
-      ikas_id: selectedRecord.value.id,
-      perusahaan_id: selectedRecord.value.raw?.perusahaan?.id || selectedRecord.value.raw?.id_perusahaan || '',
+      year: selectedRecord.value.measurementYear || undefined,
       source: 'list',
     },
   });

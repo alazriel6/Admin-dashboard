@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV — AL Azriel Galiztan R.R. | Front-End Engineer specializing in Vue.js, building secure enterprise platforms.">
+    <title>CV — AL Azriel Galiztan R.R.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Subtle animated background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <!-- Print / Download button -->
+    <button class="btn-print" onclick="window.print()" title="Print / Download PDF" id="btn-print">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print CV</span>
+    </button>
+
+    <div class="cv-container">
+        <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+        <aside class="sidebar">
+            <!-- Avatar -->
+            <div class="avatar-wrapper">
+                <div class="avatar">
+                    <div class="avatar__initials">AZ</div>
+                </div>
+                <div class="avatar-ring"></div>
+            </div>
+
+            <!-- Name (Sidebar compact) -->
+            <div class="sidebar-name">
+                <h2 class="sidebar-name__full">AL AZRIEL GALIZTAN REVANSYAH ROHMAN</h2>
+                <p class="sidebar-name__role">Front-End Engineer</p>
+            </div>
+
+            <!-- Contact -->
+            <section class="sidebar-section" id="contact-section">
+                <h2 class="sidebar-section__title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Contact
+                </h2>
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>alazriel6@gmail.com</span>
+                    </li>
+                    <li class="contact-item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>081317868340</span>
+                    </li>
+                    <li class="contact-item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Parung, Bogor. indonesia</span>
+                    </li>
+                    <li class="contact-item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        <a href="http://linkedin.com/in/al-azriel/" target="_blank">linkedin.com/in/al-azriel/</a>
+                    </li>
+                    <li class="contact-item">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        <a href="https://github.com/alazriel6" target="_blank">github.com/alazriel6</a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Languages -->
+            <section class="sidebar-section" id="languages-section">
+                <h2 class="sidebar-section__title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Languages
+                </h2>
+                <div class="language-item">
+                    <span class="language-item__name">Bahasa Indonesia</span>
+                    <div class="language-bar"><div class="language-bar__fill" style="width: 100%"></div></div>
+                    <span class="language-item__level">Native</span>
+                </div>
+                <div class="language-item">
+                    <span class="language-item__name">English</span>
+                    <div class="language-bar"><div class="language-bar__fill" style="width: 65%"></div></div>
+                    <span class="language-item__level">Intermediate</span>
+                </div>
+            </section>
+
+            <!-- Certifications (Sidebar) -->
+            <section class="sidebar-section" id="certifications-section">
+                <h2 class="sidebar-section__title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    Certifications
+                </h2>
+                <div class="cert-list">
+                    <div class="cert-row">
+                        <span class="cert-row__name">Software Development</span>
+                        <span class="cert-row__meta">Logical Operations • Jan 2025</span>
+                    </div>
+                    <div class="cert-row">
+                        <span class="cert-row__name">Junior Web Developer</span>
+                        <span class="cert-row__meta">BNSP • Jan 2025</span>
+                    </div>
+                    <div class="cert-row">
+                        <span class="cert-row__name">Google Cloud</span>
+                        <span class="cert-row__meta">Google • Nov 2023</span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="cv-header" id="header-section">
+                <div class="cv-header__text">
+                    <h1 class="cv-header__name">
+                        <span class="cv-header__firstname">AL AZRIEL GALIZTAN</span>
+                        <span class="cv-header__lastname">REVANSYAH ROHMAN</span>
+                    </h1>
+                    <p class="cv-header__role">
+                        <span class="role-badge">Front-End Engineer</span>
+                    </p>
+                </div>
+                <div class="cv-header__accent-line"></div>
+            </header>
+
+            <!-- Professional Summary -->
+            <section class="content-section" id="summary-section">
+                <p class="summary-text">
+                    Front-End Engineer & Web Developer with experience building scalable enterprise applications across software engineering and cybersecurity. 
+                    Proficient in <strong>Vue 3, JavaScript/TypeScript, PHP/Laravel, SQL, Pinia, Docker,</strong> and <strong>CI/CD workflows</strong>. 
+                    Currently developing the front-end of a national cybersecurity assessment platform, transforming complex security requirements and data into intuitive, responsive, and high-performance user experiences.
+                </p>
+            </section>
+
+            <!-- Technical Skills (Moved from Sidebar) -->
+            <section class="content-section" id="skills-section">
+                <h2 class="section-title">
+                    <span class="section-title__icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    Technical Skills
+                </h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="skill-category">
+                        <h3 class="skill-category__label">Frontend</h3>
+                        <div class="tags">
+                            <span class="tag tag--accent">Vue 3</span>
+                            <span class="tag tag--primary">React</span>
+                            <span class="tag tag--primary">TypeScript</span>
+                            <span class="tag tag--primary">JavaScript</span>
+                            <span class="tag tag--accent">Pinia</span>
+                            <span class="tag tag--accent">Vue Router</span>
+                            <span class="tag tag--accent">Vite</span>
+                            <span class="tag tag--subtle">Chrome Extension API</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category__label">UI & Visualization</h3>
+                        <div class="tags">
+                            <span class="tag tag--subtle">Tailwind CSS</span>
+                            <span class="tag tag--subtle">Vuetify</span>
+                            <span class="tag tag--subtle">Bootstrap 5</span>
+                            <span class="tag tag--subtle">SCSS/Sass</span>
+                            <span class="tag tag--subtle">Framer Motion</span>
+                            <span class="tag tag--subtle">ApexCharts</span>
+                            <span class="tag tag--subtle">Chart.js</span>
+                            <span class="tag tag--subtle">Leaflet</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category__label">Security & Architecture</h3>
+                        <div class="tags">
+                            <span class="tag tag--cyan">REST API Integration</span>
+                            <span class="tag tag--cyan">Casbin RBAC</span>
+                            <span class="tag tag--cyan">SSE</span>
+                            <span class="tag tag--cyan">MFA/TOTP</span>
+                            <span class="tag tag--cyan">Cloudflare Turnstile</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category__label">Backend & DB</h3>
+                        <div class="tags">
+                            <span class="tag">PHP</span>
+                            <span class="tag">Laravel</span>
+                            <span class="tag">Go</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category__label">DevOps & Tools</h3>
+                        <div class="tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">GitHub Actions</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3 class="skill-category__label">Additional Tools</h3>
+                        <div class="tags">
+                            <span class="tag">Unity 3D</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">Blender</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Experience -->
+            <section class="content-section" id="experience-section">
+                <h2 class="section-title">
+                    <span class="section-title__icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </span>
+                    Experience
+                </h2>
+
+                <!-- BSSN Experience -->
+                <div class="experience-card">
+                    <div class="experience-card__header">
+                        <div class="experience-card__title-group">
+                            <h3 class="experience-card__title">Front-End Engineer</h3>
+                            <span class="experience-card__company">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                BSSN — Badan Siber dan Sandi Negara
+                            </span>
+                        </div>
+                        <span class="experience-card__date">Nov 2025 — May 2026</span>
+                    </div>
+
+                    <ul class="experience-card__points">
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Built the enterprise front-end architecture for national assessments using <strong>Vue 3, TypeScript, and Pinia</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Developed dynamic multi-step forms with real-time auto-save and PDF/Excel generation.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Created interactive analytics dashboards using <strong>ApexCharts and Leaflet</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Implemented real-time UI notifications via <strong>Server-Sent Events (SSE)</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Integrated front-end security: <strong>Casbin RBAC</strong> routing, MFA/TOTP, and Turnstile bot protection.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Optimized performance across 50+ routes through lazy loading and API request management.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Delivered an integrated Learning Management System (LMS) and news portal.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Universitas Nasional Experience -->
+                <div class="experience-card">
+                    <div class="experience-card__header">
+                        <div class="experience-card__title-group">
+                            <h3 class="experience-card__title">Front-End Developer</h3>
+                            <span class="experience-card__company">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                Universitas Nasional
+                            </span>
+                        </div>
+                        <span class="experience-card__date">Jun 2024 — Feb 2025</span>
+                    </div>
+
+                    <ul class="experience-card__points">
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Developed responsive front-end interfaces with <strong>Bootstrap 5</strong> for a prototype academic application security system based on Laravel.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Designed and mapped intuitive user flows for authentication, registration, and core dashboard modules.</span>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <span>Conducted comprehensive UI/UX testing before and after backend obfuscation integration to ensure consistent and optimal user experiences.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="content-section" id="project-section">
+                <h2 class="section-title">
+                    <span class="section-title__icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                    Projects
+                </h2>
+
+                <!-- Vyzor Project -->
+                <div class="project-card">
+                    <div class="project-card__header">
+                        <h3 class="project-card__name">Cybersecurity Operations Portal</h3>
+                        <span class="project-card__badge">Production</span>
+                    </div>
+                    <p class="project-card__desc">
+                        Built an enterprise cybersecurity platform supporting national assessments (IKAS), stakeholder management, executive dashboards, LMS, event management, and organizational communications.
+                    </p>
+                    <div class="project-card__tech">
+                        <span class="project-tech">Vue 3</span>
+                        <span class="project-tech">TypeScript</span>
+                        <span class="project-tech">Pinia</span>
+                        <span class="project-tech">Vuetify</span>
+                        <span class="project-tech">Go</span>
+                        <span class="project-tech">PostgreSQL</span>
+                        <span class="project-tech">Docker</span>
+                        <span class="project-tech">REST API</span>
+                    </div>
+                </div>
+
+                <!-- Blade of Valor Project -->
+                <div class="project-card">
+                    <div class="project-card__header">
+                        <h3 class="project-card__name">Blade of Valor — 3D Action Game</h3>
+                        <span class="project-card__badge project-card__badge--thesis">Thesis</span>
+                    </div>
+                    <p class="project-card__desc">
+                        3D action-adventure game implementing A-Star pathfinding for dynamic AI enemy navigation and 
+                        Finite State Machine (FSM) for modular enemy behavior — including world design, visual effects, and audio integration.
+                    </p>
+                    <div class="project-card__tech">
+                        <span class="project-tech">Unity 3D</span>
+                        <span class="project-tech">C#</span>
+                        <span class="project-tech">A-Star</span>
+                        <span class="project-tech">FSM</span>
+                        <span class="project-tech">Blender</span>
+                    </div>
+                </div>
+
+                <!-- Custom New Tab Dashboard Project -->
+                <div class="project-card">
+                    <div class="project-card__header">
+                        <h3 class="project-card__name">Custom New Tab Dashboard</h3>
+                        <span class="project-card__badge">Personal</span>
+                    </div>
+                    <p class="project-card__desc">
+                        Developed a customizable browser new-tab extension for Chrome and Brave featuring productivity widgets, media playback with audio visualization, and dynamic background personalization with client-side video compression.
+                    </p>
+                    <div class="project-card__tech">
+                        <span class="project-tech">React</span>
+                        <span class="project-tech">Vite</span>
+                        <span class="project-tech">Tailwind CSS</span>
+                        <span class="project-tech">Framer Motion</span>
+                        <span class="project-tech">FFmpeg.wasm</span>
+                        <span class="project-tech">Chrome API</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="content-section" id="education-section">
+                <h2 class="section-title">
+                    <span class="section-title__icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+                    </span>
+                    Education
+                </h2>
+                <div class="education-card">
+                    <div class="education-card__header">
+                        <div>
+                            <h3 class="education-card__degree">Sarjana Informatika (S.Kom)</h3>
+                            <p class="education-card__school">Universitas Nasional — Jakarta</p>
+                        </div>
+                        <div class="education-card__right">
+                            <span class="education-card__date">Sep 2021 — Mar 2025</span>
+                            <span class="education-card__gpa">GPA: 3.83 / 4.00</span>
+                        </div>
+                    </div>
+                    <div class="education-card__details">
+                        <p class="education-card__thesis">
+                            <strong>Thesis:</strong> Implementation of A-Star Algorithm and Finite State Machine for AI Enemy in 3D Game "Blade of Valor"
+                        </p>
+                        <p class="education-card__courses">
+                            <strong>Relevant:</strong> Game Development, Software Engineering, Artificial Intelligence
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Subtle scroll-based reveal animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.content-section, .sidebar-section, .experience-card__points li, .feature-item').forEach(el => {
+                el.classList.add('reveal-on-scroll');
+                observer.observe(el);
+            });
+
+            document.querySelectorAll('.experience-card').forEach(card => {
+                card.querySelectorAll('.experience-card__points li').forEach((li, i) => {
+                    li.style.transitionDelay = `${i * 60}ms`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

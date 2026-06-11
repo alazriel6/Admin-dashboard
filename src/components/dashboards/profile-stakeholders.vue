@@ -4629,8 +4629,7 @@ watch(() => ikasStore.apiLoading, async (loading) => {
                               path: '/ikas',
                               query: {
                                 slug: currentStakeholder.slug,
-                                ikas_id: latestStakeholderIkasRecord?.id || '',
-                                perusahaan_id: currentStakeholder.id,
+                                year: getIkasRecordYear(latestStakeholderIkasRecord) || undefined,
                               },
                             })"
                           >

@@ -25,6 +25,15 @@ const activeMeasurementYear = ref(String(route.query.year || currentMeasurementY
 const tableMeasurementYear = computed(() => activeMeasurementYear.value || currentMeasurementYear);
 let hydrateCurrentStakeholderPromise = null;
 
+const cleanIkasRouteQuery = () => {
+    if (!route.query.ikas_id && !route.query.perusahaan_id) return;
+
+    const query = { ...route.query };
+    delete query.ikas_id;
+    delete query.perusahaan_id;
+    router.replace({ path: route.path, query });
+};
+
 const getRecordMeasurementYear = (record) => {
     const explicitYear = String(
         record?.tahun_pengukuran ||
@@ -68,7 +77,7 @@ const hydrateCurrentStakeholderIkas = async () => {
             const requestedYear = String(route.query.year || activeMeasurementYear.value || currentMeasurementYear);
             const ikasResult = await ikasStore.fetchFromBackend(
                 slug,
-                String(route.query.perusahaan_id || stakeholder.id || ''),
+                String(stakeholder.id || ''),
                 requestedYear,
                 String(route.query.ikas_id || '')
             );
@@ -125,6 +134,7 @@ onMounted(async () => {
         });
     }
     await hydrateCurrentStakeholderIkas();
+    cleanIkasRouteQuery();
 });
 
 onUnmounted(() => {
@@ -153,7 +163,7 @@ const currentIkasId = computed(() => {
     return resolvedId && !ikasStore.isHiddenIkasId(resolvedId) ? resolvedId : '';
 });
 const hasActiveIkasRecord = computed(() => !!currentIkasId.value);
-const currentPerusahaanId = computed(() => String(route.query.perusahaan_id || currentStakeholder.value?.id || ''));
+const currentPerusahaanId = computed(() => String(currentStakeholder.value?.id || ''));
 const canRequestEdit = computed(() => authStore.isFullAdmin);
 
 const handleComparisonYearSelected = (year) => {
@@ -530,7 +540,7 @@ const editRequestReasonLabel = computed(() => {
 
 const dataToPass = computed(() => {
     try {
-        const slug = route.query.slug;
+        const slug = currentSlug.value;
         const source = route.query.source;
         
         // If source is 'list', user came from the list page, so back button should go to list.
@@ -543,7 +553,7 @@ const dataToPass = computed(() => {
         }
 
         if (slug) {
-            const stakeholder = stakeholdersStore.getStakeholderBySlug(String(slug));
+            const stakeholder = stakeholdersStore.getStakeholderBySlug(slug);
 
             if (stakeholder) {
                 return {
@@ -566,9 +576,9 @@ const dataToPass = computed(() => {
 
 // Computed property untuk mendapatkan stakeholder berdasarkan slug
 const currentStakeholder = computed(() => {
-    const slug = route.query.slug;
+    const slug = currentSlug.value;
     if (slug) {
-        return stakeholdersStore.getStakeholderBySlug(String(slug));
+        return stakeholdersStore.getStakeholderBySlug(slug);
     }
     return null;
 });
@@ -636,6 +646,7 @@ const deleteAssessment = async () => {
             path: route.path,
             query: {
                 ...route.query,
+                slug: currentSlug.value,
                 ikas_id: undefined,
             },
         });
@@ -2843,7 +2854,16 @@ const exportToPdf = async () => {
                     <i v-else class="ri-close-line"></i>
                     {{ isRejecting ? 'Menolak...' : 'Tolak' }}
                   </button>
-                  <!-- Delete button removed -->
+                  <button
+                    v-if="canRequestEdit && hasActiveIkasRecord"
+                    @click="deleteAssessment"
+                    class="btn-ikas-delete"
+                    :disabled="isDeleting"
+                  >
+                    <span v-if="isDeleting" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <i v-else class="ri-delete-bin-6-line"></i>
+                    {{ isDeleting ? 'Menghapus...' : 'Hapus Data' }}
+                  </button>
                 </div>
               </div>
             </div>

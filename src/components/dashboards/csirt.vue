@@ -539,6 +539,46 @@ export default {
             router.push({ path: '/kse-crud', query: { slug: kseId, source: 'csirt', stakeholder: companySlug } });
         };
 
+        const slugifyKseSegment = (value: string): string => String(value || "")
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 48) || "sistem-elektronik";
+
+        const persistSeRouteContext = (se: SeCsirt, companySlug: string, source = "csirt") => {
+            const p = currentCsirt.value?.perusahaan;
+            const publicSlug = `${companySlug || "kse"}-kse-${slugifyKseSegment(se.nama_se || "")}`;
+
+            sessionStorage.setItem(`kse_route_context_${publicSlug}`, JSON.stringify({
+                slug: publicSlug,
+                seId: String(se.id || ""),
+                stakeholder: companySlug,
+                source,
+            }));
+
+            localStorage.setItem(`kse_respondent_${publicSlug}`, JSON.stringify({
+                namaPerusahaan: p?.nama_perusahaan || "",
+                jenisUsaha: p?.sub_sektor?.nama_sub_sektor || "",
+                namaSistem: se.nama_se || "",
+                alamat: p?.alamat || "",
+                email: p?.email || "",
+                nomorTelepon: p?.telepon || "",
+                tanggalPengisian: new Date().toISOString().split("T")[0],
+                ip_se: se.ip_se || "",
+                as_number_se: se.as_number_se || "",
+                pengelola_se: se.pengelola_se || "",
+                fitur_se: se.fitur_se || "",
+                fromCsirt: source === "csirt",
+                seId: se.id,
+                id_csirt: se.id_csirt || csirtId.value || "",
+                id_perusahaan: String(currentCsirt.value?.id_perusahaan || p?.id || ""),
+                id_sub_sektor: String(p?.sub_sektor?.id || ""),
+            }));
+
+            return publicSlug;
+        };
+
         // Navigate to KSE page in view-only mode (Lihat Detail)
         const viewSeDetail = (se: SeCsirt) => {
             const p = currentCsirt.value?.perusahaan;
@@ -547,7 +587,8 @@ export default {
                     s => String(s.id) === String(currentCsirt.value?.id_perusahaan || p?.id)
                 )?.slug || sessionStorage.getItem('currentStakeholder') || ''
             );
-            router.push({ path: '/kse-crud', query: { seId: String(se.id), stakeholder: companySlug, mode: 'view' } });
+            const slug = persistSeRouteContext(se, companySlug, "csirt");
+            router.push({ path: '/kse-crud', query: { slug, stakeholder: companySlug, source: 'csirt', mode: 'view' } });
         };
 
         // Navigate to KSE page in edit mode (Edit SE  data responden + penilaian)
@@ -558,7 +599,8 @@ export default {
                     s => String(s.id) === String(currentCsirt.value?.id_perusahaan || p?.id)
                 )?.slug || sessionStorage.getItem('currentStakeholder') || ''
             );
-            router.push({ path: '/kse-crud', query: { seId: String(se.id), source: 'csirt', stakeholder: companySlug } });
+            const slug = persistSeRouteContext(se, companySlug, "csirt");
+            router.push({ path: '/kse-crud', query: { slug, source: 'csirt', stakeholder: companySlug } });
         };
 
         const openEditSeModal = (item: any) => {

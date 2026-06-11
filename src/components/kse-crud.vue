@@ -13,11 +13,36 @@ const route  = useRoute();
 const kseStore          = useKseStore();
 const stakeholdersStore = useStakeholdersStore();
 
+const readJson = (value: string | null) => {
+  try {
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+};
+
+const getStoredRouteContext = () => {
+  const slug = String(route.query.slug || '');
+  if (!slug) return null;
+  return readJson(sessionStorage.getItem(`kse_route_context_${slug}`))
+    || readJson(localStorage.getItem(`kse_respondent_${slug}`));
+};
+
+const slugifyKseSegment = (value: string): string => String(value || '')
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '')
+  .slice(0, 48) || 'sistem-elektronik';
+
+const buildPublicKseSlug = (se: any, stakeholder: string): string =>
+  `${stakeholder || 'kse'}-kse-${slugifyKseSegment(se?.nama_se || '')}`;
+
 // ── Query params ──────────────────────────────────────────────
-const seId               = computed(() => String(route.query.seId || ''));
+const seId               = computed(() => String(route.query.seId || getStoredRouteContext()?.seId || ''));
 const currentSlug        = computed(() => String(route.query.slug || ''));
 const currentSource      = computed(() => String(route.query.source || ''));
-const stakeholderSlug    = computed(() => String(route.query.stakeholder || currentSlug.value));
+const stakeholderSlug    = computed(() => String(route.query.stakeholder || getStoredRouteContext()?.stakeholder || currentSlug.value));
 const viewMode           = computed(() => route.query.mode === 'view');
 
 const effectiveSlug = computed(() => {
@@ -74,9 +99,23 @@ onMounted(async () => {
       if (se) {
         // Find stakeholder from store for company info
         const stakeholder = stakeholdersStore.getStakeholderBySlug(stakeholderSlug.value);
+        const routeSlug = currentSlug.value || buildPublicKseSlug(se, stakeholderSlug.value);
+
+        if (route.query.seId) {
+          const query = { ...route.query, slug: routeSlug };
+          delete query.seId;
+          await router.replace({ path: route.path, query });
+        }
+
+        sessionStorage.setItem(`kse_route_context_${routeSlug}`, JSON.stringify({
+          slug: routeSlug,
+          seId: String(se.id || seId.value),
+          stakeholder: stakeholderSlug.value,
+          source: currentSource.value,
+        }));
 
         // Pre-fill respondent profile from API data
-        const profileKey = `kse_respondent_${effectiveSlug.value}`;
+        const profileKey = `kse_respondent_${routeSlug}`;
         localStorage.setItem(profileKey, JSON.stringify({
           namaPerusahaan  : stakeholder?.nama_perusahaan || '',
           jenisUsaha      : stakeholder?.sub_sektor?.nama_sub_sektor || stakeholder?.sektor || '',
@@ -98,11 +137,11 @@ onMounted(async () => {
 
         // Also load penilaian answers from API into KSE store
         kseStore.updateStakeholderInfo(
-          effectiveSlug.value,
+          routeSlug,
           se.nama_se || '',
           stakeholder?.sub_sektor?.nama_sub_sektor || ''
         );
-        kseStore.loadAnswersFromApi(effectiveSlug.value, se);
+        kseStore.loadAnswersFromApi(routeSlug, se);
 
         seDataLoaded.value = true;
       }
